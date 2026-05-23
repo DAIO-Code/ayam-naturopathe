@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYAM — Direction 1 · Sauge & Lin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage-deep:#4a5a48;
+  --sage-mid:#8a9c83;
+  --sage-light:#c9d1bd;
+  --cream:#f4efe6;
+  --linen:#e8e1d2;
+  --ink:#2a2e26;
+  --display:'Italiana', serif;
+  --body:'Plus Jakarta Sans', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--cream);
+  font-weight:300;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:28px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--cream);
+  mix-blend-mode:difference;
+}
+.logo{
+  font-family:var(--display);
+  font-size:22px;letter-spacing:0.4em;
+}
+.nav-links{display:flex;gap:40px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase}
+.nav-links a{color:inherit;text-decoration:none;opacity:0.85;transition:opacity 0.3s}
+.nav-links a:hover{opacity:1}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  height:100vh;min-height:700px;
+  overflow:hidden;
+  display:flex;align-items:flex-end;
+  padding:0 48px 80px;
+}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,
+    rgba(74,90,72,0.25) 0%,
+    rgba(74,90,72,0.15) 40%,
+    rgba(74,90,72,0.55) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  color:var(--cream);
+  max-width:900px;
+  animation:fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:0.4em;text-transform:uppercase;
+  margin-bottom:32px;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-eyebrow::before{
+  content:'';width:48px;height:1px;background:var(--cream);
+}
+h1.hero-title{
+  font-family:var(--display);
+  font-size:clamp(60px,9vw,140px);
+  font-weight:400;
+  line-height:0.95;
+  letter-spacing:-0.01em;
+  margin-bottom:36px;
+}
+h1.hero-title em{
+  font-style:italic;
+  display:block;
+  font-size:0.42em;
+  letter-spacing:0.05em;
+  margin-top:18px;
+  opacity:0.9;
+}
+.hero-slogan{
+  font-size:18px;font-weight:300;
+  max-width:480px;
+  font-style:italic;
+  opacity:0.92;
+}
+
+/* side decoration */
+.vertical-text{
+  position:absolute;
+  right:48px;bottom:80px;z-index:2;
+  color:var(--cream);
+  writing-mode:vertical-rl;
+  font-size:10px;letter-spacing:0.5em;text-transform:uppercase;
+  opacity:0.8;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== INTRO ===== */
+.intro{
+  padding:140px 48px;
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:120px;
+  align-items:start;
+}
+.intro-label{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--sage-deep);font-weight:500;
+  padding-top:14px;
+  border-top:1px solid var(--sage-deep);
+  display:inline-block;
+}
+.intro-text{
+  font-family:var(--display);
+  font-size:clamp(28px,3.4vw,46px);
+  line-height:1.25;
+  color:var(--ink);
+  font-weight:400;
+}
+.intro-text em{color:var(--sage-deep);font-style:italic}
+
+/* ===== SERVICES ===== */
+.services{
+  padding:80px 48px 140px;
+  max-width:1300px;margin:0 auto;
+}
+.services-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:80px;border-bottom:1px solid var(--sage-mid);
+  padding-bottom:24px;
+}
+.services-header h2{
+  font-family:var(--display);
+  font-size:clamp(40px,5vw,64px);
+  font-weight:400;
+}
+.services-header span{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--sage-deep);
+}
+.service-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--sage-mid);
+  border:1px solid var(--sage-mid);
+}
+.service{
+  background:var(--cream);
+  padding:48px 40px;
+  transition:background 0.5s;
+  cursor:pointer;
+  position:relative;
+  min-height:280px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.service:hover{background:var(--linen)}
+.service-number{
+  font-family:var(--display);
+  font-size:14px;color:var(--sage-deep);
+  letter-spacing:0.2em;
+}
+.service h3{
+  font-family:var(--display);
+  font-size:36px;font-weight:400;
+  line-height:1.1;
+  margin:60px 0 20px;
+}
+.service p{
+  color:var(--ink);opacity:0.7;
+  font-size:15px;max-width:380px;
+}
+.service-arrow{
+  position:absolute;top:48px;right:40px;
+  font-size:24px;color:var(--sage-deep);
+  transition:transform 0.4s;
+}
+.service:hover .service-arrow{transform:translate(6px,-6px)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--sage-deep);
+  color:var(--cream);
+  padding:100px 48px 40px;
+}
+.footer-grid{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:80px;
+  margin-bottom:80px;
+}
+.footer-brand{
+  font-family:var(--display);
+  font-size:64px;line-height:0.9;
+}
+.footer-brand em{font-style:italic;font-size:0.4em;display:block;margin-top:16px;opacity:0.8}
+footer h4{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  margin-bottom:24px;opacity:0.6;font-weight:500;
+}
+.footer-info p{font-size:15px;margin-bottom:8px;opacity:0.9}
+.footer-info a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(244,239,230,0.3);padding-bottom:2px}
+.footer-bottom{
+  max-width:1300px;margin:0 auto;
+  display:flex;justify-content:space-between;
+  padding-top:32px;border-top:1px solid rgba(244,239,230,0.2);
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.6;
+}
+
+@media (max-width:780px){
+  nav{padding:20px 24px}
+  .nav-links{display:none}
+  .hero{padding:0 24px 60px}
+  .vertical-text{display:none}
+  .intro{padding:80px 24px;grid-template-columns:1fr;gap:32px}
+  .services{padding:40px 24px 80px}
+  .service-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:48px}
+  .footer-brand{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AYAM</div>
+  <div class="nav-links">
+    <a href="#approche">Approche</a>
+    <a href="#services">Soins</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <!-- Remplace src par ton MP4 final (Pexels / Coverr / Mixkit, libre de droits, <2 Mo idéalement) -->
+  <video class="hero-video" autoplay muted loop playsinline
+    poster="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=2400&q=80&auto=format">
+    <source src="https://videos.pexels.com/video-files/2098989/2098989-uhd_2560_1440_30fps.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Naturopathie · Yoga · Massages</div>
+    <h1 class="hero-title">
+      Retour à soi.
+      <em>Bien-être & vitalité, à Paris.</em>
+    </h1>
+    <p class="hero-slogan">Sois tendre avec toi m'aime.</p>
+  </div>
+
+  <div class="vertical-text">Ayam Khae — Paris</div>
+</section>
+
+<section class="intro" id="approche">
+  <div class="intro-label">L'approche</div>
+  <p class="intro-text">
+    Un espace dédié au retour à soi, à <em>l'équilibre du corps et de l'esprit</em>. J'accompagne chacun, à son rythme, vers plus d'énergie, de sérénité, et d'harmonie intérieure.
+  </p>
+</section>
+
+<section class="services" id="services">
+  <div class="services-header">
+    <h2>Les soins</h2>
+    <span>04 — pratiques</span>
+  </div>
+
+  <div class="service-grid">
+    <article class="service">
+      <div class="service-number">01</div>
+      <div class="service-arrow">↗</div>
+      <div>
+        <h3>Bilan de vitalité</h3>
+        <p>Un temps d'écoute pour comprendre votre terrain, vos rythmes, et poser les fondations d'un accompagnement personnalisé.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-number">02</div>
+      <div class="service-arrow">↗</div>
+      <div>
+        <h3>Massages bien-être</h3>
+        <p>Relâcher les tensions physiques et mentales, par le toucher juste, dans la douceur.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-number">03</div>
+      <div class="service-arrow">↗</div>
+      <div>
+        <h3>Yoga — asanas & pranayama</h3>
+        <p>Se reconnecter au corps et à la respiration, à travers une pratique vivante et accessible.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-number">04</div>
+      <div class="service-arrow">↗</div>
+      <div>
+        <h3>Protocoles de naturopathie</h3>
+        <p>Des protocoles de vitalité inspirés de la naturopathie pour soutenir durablement votre hygiène de vie.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AYAM<em>sois tendre avec toi m'aime</em></div>
+    </div>
+    <div class="footer-info">
+      <h4>Cabinet</h4>
+      <p>Paris</p>
+      <p>Sur rendez-vous</p>
+    </div>
+    <div class="footer-info">
+      <h4>Contact</h4>
+      <p><a href="mailto:contact@ayam.fr">contact@ayam.fr</a></p>
+      <p><a href="#">Instagram</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ayam Khae</span>
+    <span>Mentions légales</span>
+  </div>
+</footer>
+
+</body>
+</html>
